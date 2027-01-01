@@ -246,30 +246,6 @@ Cada indicador del dashboard se comparó con el mismo cálculo en Python sobre `
 
 ---
 
-## Estructura del proyecto
-
-```
-├── README.md
-├── data/
-│   ├── raw/
-│   │   ├── README.md                   (enlace al dataset original sin limpiar)
-│   │   └── big-mac-full-index.csv      (índice Big Mac, The Economist)
-│   └── processed/
-│       ├── README.md                   (enlace alternativo al dataset limpio)
-│       └── steam_juegos_limpio.zip     (CSV limpio comprimido, 156.468 × 48)
-├── notebooks/
-│   ├── limpieza/
-│   │   ├── README.md
-│   │   └── games.ipynb                 (limpieza de datos)
-│   └── analisis/
-│       ├── analisis_steam_graficos.ipynb   (análisis exploratorio y KPIs)
-│       └── graficos/                   (g1 a g5, gráficos de Python en PNG)
-└── dashboard/
-    ├── README.md
-    ├── dashboard.pbix                  (dashboard de Power BI)
-    └── pagina1.png · pagina2.png · pagina3.png   (capturas)
-```
-
 ## Archivos principales
 
 - [Notebook de limpieza](notebooks/limpieza/games.ipynb)
