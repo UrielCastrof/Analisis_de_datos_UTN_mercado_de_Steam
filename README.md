@@ -6,7 +6,7 @@ La limpieza y el análisis exploratorio se realizaron en Python (Google Colab, p
 
 Trabajo Final Integrador del curso **Herramientas básicas para el Análisis de Datos** · Centro de e-Learning UTN BA.
 
-**Autor:** [Franco Uriel Castro] · **Cohorte:** [186376]
+**Autor:** Franco Uriel Castro · **Cohorte:** 186376
 
 ---
 
@@ -41,7 +41,7 @@ Trabajo Final Integrador del curso **Herramientas básicas para el Análisis de 
 ## Dataset utilizado
 
 - **Fuente:** [Steam Games Dataset](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset) (FronkonGames, Kaggle).
-- **Archivo original:** `games.csv` (unos 500 MB; no se incluye en el repositorio por su tamaño).
+- **Archivo original:** `games.csv` (unos 500 MB). Por su tamaño no se sube al repositorio: se puede descargar de Kaggle o desde el enlace de [`data/raw`](data/raw/README.md).
 - **Fecha de captura:** 20 de diciembre de 2026 (última actualización registrada en el dataset).
 - **Registros:** 156.468 juegos, sin duplicados.
 - **Columnas:** 46 en el archivo original; 48 en el archivo limpio (`steam_juegos_limpio.csv`).
@@ -65,19 +65,19 @@ Trabajo Final Integrador del curso **Herramientas básicas para el Análisis de 
 
 ### Referencia externa: índice Big Mac
 
-Steam no publica precios ni ventas por país, así que la parte de poder adquisitivo necesita un dato de ingreso. Se usa el **PBI per cápita de 14 países** (columna `GDP_bigmac`, medición de julio de 2026) del [índice Big Mac de The Economist](https://github.com/TheEconomist/big-mac-data), porque:
+Steam no publica precios ni ventas por país, así que la parte de poder adquisitivo necesita un dato de ingreso. Se usa el **PBI per cápita** (columna `GDP_bigmac`, medición de julio de 2026) del [índice Big Mac de The Economist](https://github.com/TheEconomist/big-mac-data), incluido en [`data/raw/big-mac-full-index.csv`](data/raw/big-mac-full-index.csv), porque:
 
 - es una fuente reconocida y abierta, publicada desde 1986, cuyos datos de PBI parten del FMI;
 - está pensada para comparar poder adquisitivo con un mismo producto en todos los países, igual que un juego de Steam;
 - alcanza con un solo archivo, sin sumar varias fuentes.
 
-El precio del juego sale siempre de Steam: un **AAA de referencia de 59,99 USD** (mediana de los juegos AAA exitosos).
+El precio del juego sale siempre de Steam: un **AAA de referencia de 59,99 USD** (mediana de los juegos AAA exitosos). El notebook compara los 52 países con dato de PBI; el dashboard de Power BI se enfoca en 14 (Estados Unidos, Europa, Asia y los principales mercados de América Latina).
 
 ---
 
 ## Metodología
 
-### Limpieza de datos (`01_limpieza_steam.ipynb`)
+### Limpieza de datos ([`notebooks/limpieza/games.ipynb`](notebooks/limpieza/games.ipynb))
 
 Entrada: `games.csv` (156.468 × 46). Salida: un único archivo limpio, `steam_juegos_limpio.csv` (156.468 × 48). No se elimina ninguna fila: los casos problemáticos se marcan con columnas verdadero/falso.
 
@@ -114,27 +114,27 @@ Entrada: `games.csv` (156.468 × 46). Salida: un único archivo limpio, `steam_j
 
 ---
 
-## Análisis exploratorio en Python (`02_analisis_steam.ipynb`)
+## Análisis exploratorio en Python ([`notebooks/analisis/analisis_steam_graficos.ipynb`](notebooks/analisis/analisis_steam_graficos.ipynb))
 
 **Gráfico 1. Géneros: competencia frente a tasa de éxito (KPI 1).** Massively Multiplayer tiene la mayor tasa de éxito (21,4 %); Indie y Casual son los más saturados.
 
-![Géneros](figures/g1_generos.png)
+![Géneros](notebooks/analisis/graficos/g1_generos.png)
 
 **Gráfico 2. Precio frente a éxito.** La franja de 20 a 39,99 USD tiene la mayor tasa de éxito (25,5 %); la de hasta 4,99 USD, la menor (7,2 %).
 
-![Precio](figures/g2_precio_exito.png)
+![Precio](notebooks/analisis/graficos/g2_precio_exito.png)
 
 **Gráfico 3. Crecimiento de la oferta.** Se pasó de 1.524 juegos en 2014 a 19.961 en 2024 (×13); en 2025 y 2026 casi ningún juego tiene reseñas todavía.
 
-![Oferta anual](figures/g3_oferta_anual.png)
+![Oferta anual](notebooks/analisis/graficos/g3_oferta_anual.png)
 
 **Gráfico 4. Idiomas (KPI 2).** Con traducción al español, la tasa de éxito pasa de 5,3 % a 20,2 %; en los 8 idiomas, entre 2 y 4 veces más.
 
-![Idiomas](figures/g4_idiomas.png)
+![Idiomas](notebooks/analisis/graficos/g4_idiomas.png)
 
-**Gráfico 5. Horas de ingreso para comprar un AAA (KPI 3).** 1,4 h en Estados Unidos, 9,8 h en Argentina y 45,7 h en Pakistán.
+**Gráfico 5. Horas de ingreso para comprar un AAA (KPI 3).** Compara los 52 países del índice: 1,4 h en Estados Unidos, 9,8 h en Argentina y 45,7 h en Pakistán.
 
-![Horas AAA](figures/g5_horas_aaa.png)
+![Horas AAA](notebooks/analisis/graficos/g5_horas_aaa.png)
 
 *Fuente de las figuras: elaboración propia con datos de FronkonGames (2026); la figura 5 también con datos de The Economist (2026).*
 
@@ -142,7 +142,7 @@ Entrada: `games.csv` (156.468 × 46). Salida: un único archivo limpio, `steam_j
 
 ## Modelo de datos (Power BI)
 
-Power BI carga **dos archivos**: `steam_juegos_limpio.csv` y `big-mac-full-index.csv`. El resto de las tablas se arma en Power Query:
+Power BI carga **dos archivos**: `steam_juegos_limpio.csv` ([`data/processed`](data/processed/README.md)) y `big-mac-full-index.csv` ([`data/raw`](data/raw/big-mac-full-index.csv)). El resto de las tablas se arma en Power Query:
 
 - `juegos`: los 156.468 juegos del archivo limpio, con una columna `orden_franja` para ordenar las franjas de precio.
 - `generos`: una fila por juego y género (columna `Genres` dividida por comas; juegos hasta 2024).
@@ -159,28 +159,28 @@ Power BI carga **dos archivos**: `steam_juegos_limpio.csv` y `big-mac-full-index
 
 ## Dashboard
 
-El dashboard tiene **tres páginas, seis gráficos, siete tarjetas de KPIs y segmentaciones** por año, segmento, franja de precio y oferta.
+El dashboard ([`dashboard/dashboard.pbix`](dashboard/dashboard.pbix)) tiene **tres páginas, seis gráficos, ocho tarjetas de KPIs y segmentaciones** por año, segmento, franja de precio y oferta. Los gráficos se armaron en Power BI a partir de los mismos datos que el notebook, para poder filtrarlos de forma interactiva.
 
 **Página 1 · Qué juego y a qué precio**
 - Tarjetas: género con mayor tasa de éxito, su tasa y la tasa general.
 - Géneros: competencia frente a tasa de éxito (dispersión, escala logarítmica).
 - Tasa de éxito por franja de precio (columnas).
 
-![Página 1](dashboard/capturas/pagina1.png)
+![Página 1](dashboard/pagina1.png)
 
 **Página 2 · Mercado e idiomas**
 - Tarjetas: éxito con y sin traducción al español.
 - Juegos publicados por año y % sin reseñas (columnas y línea).
 - Éxito con y sin traducción por idioma (barras agrupadas).
 
-![Página 2](dashboard/capturas/pagina2.png)
+![Página 2](dashboard/pagina2.png)
 
 **Página 3 · Precio por país**
 - Tarjetas: horas de ingreso para un AAA en Estados Unidos y en Argentina, y precio de referencia.
 - Horas de ingreso para comprar un AAA por país (barras).
 - Descuento necesario por país frente al descuento promedio de las ofertas de Steam (barras con línea de referencia).
 
-![Página 3](dashboard/capturas/pagina3.png)
+![Página 3](dashboard/pagina3.png)
 
 ---
 
@@ -246,6 +246,48 @@ Cada indicador del dashboard se comparó con el mismo cálculo en Python sobre `
 
 ---
 
+## Estructura del proyecto
+
+```
+├── README.md
+├── data/
+│   ├── raw/
+│   │   ├── README.md                   (enlace al dataset original sin limpiar)
+│   │   └── big-mac-full-index.csv      (índice Big Mac, The Economist)
+│   └── processed/
+│       ├── README.md                   (enlace alternativo al dataset limpio)
+│       └── steam_juegos_limpio.zip     (CSV limpio comprimido, 156.468 × 48)
+├── notebooks/
+│   ├── limpieza/
+│   │   ├── README.md
+│   │   └── games.ipynb                 (limpieza de datos)
+│   └── analisis/
+│       ├── analisis_steam_graficos.ipynb   (análisis exploratorio y KPIs)
+│       └── graficos/                   (g1 a g5, gráficos de Python en PNG)
+└── dashboard/
+    ├── README.md
+    ├── dashboard.pbix                  (dashboard de Power BI)
+    └── pagina1.png · pagina2.png · pagina3.png   (capturas)
+```
+
+## Archivos principales
+
+- [Notebook de limpieza](notebooks/limpieza/games.ipynb)
+- [Notebook de análisis y gráficos](notebooks/analisis/analisis_steam_graficos.ipynb)
+- [Dashboard de Power BI](dashboard/dashboard.pbix)
+- [Dataset limpio (comprimido)](data/processed/steam_juegos_limpio.zip)
+- [Índice Big Mac](data/raw/big-mac-full-index.csv)
+- [Dataset original (Kaggle)](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset)
+
+## Cómo reproducir
+
+1. Descargar `games.csv` de [Kaggle](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset) y subirlo a `MyDrive/Steam Games Dataset/` en Google Drive, junto con `big-mac-full-index.csv`.
+2. Abrir [`notebooks/limpieza/games.ipynb`](notebooks/limpieza/games.ipynb) en Google Colab y ejecutar todo → genera `steam_juegos_limpio.csv`.
+3. Abrir [`notebooks/analisis/analisis_steam_graficos.ipynb`](notebooks/analisis/analisis_steam_graficos.ipynb) y ejecutar todo → genera los gráficos.
+4. Abrir [`dashboard/dashboard.pbix`](dashboard/dashboard.pbix) y, si cambió la ubicación de los archivos, actualizar la ruta en **Transform data > Data source settings > Change Source**.
+
+---
+
 ## Referencias
 
 - FronkonGames. (2026). *Steam Games Dataset* [Conjunto de datos]. Kaggle. https://www.kaggle.com/datasets/fronkongames/steam-games-dataset
@@ -257,5 +299,5 @@ Cada indicador del dashboard se comparó con el mismo cálculo en Python sobre `
 
 ## Autoría
 
-© 2026 · Proyecto realizado por [Franco Uriel Castro] · Curso Herramientas básicas para el Análisis de Datos, Centro de e-Learning UTN BA.
+© 2026 · Proyecto realizado por Franco Uriel Castro · Curso Herramientas básicas para el Análisis de Datos, Centro de e-Learning UTN BA.
 Fuentes de los datos: FronkonGames (Steam Games Dataset) y The Economist (The Big Mac index).
